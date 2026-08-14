@@ -1,0 +1,28 @@
+REQUIREMENT:
+The login page should allow a user to log in with a valid username and password. If the password is incorrect, an error message should be shown. Accounts can also be locked by an admin, in which case login should be blocked with a specific message.
+
+AI-GENERATED TEST CASES:
+**1. Successful Login with Valid Credentials (Positive)**  
+* **Title** | Successful Login with Valid Credentials  
+* **Steps** | 1. Navigate to the login page. 2. Enter a valid username. 3. Enter the correct password. 4. Click the "Login" button.  
+* **Expected Result** | The user is successfully authenticated and redirected to the landing page/dashboard.
+
+**2. Login Failure with Incorrect Password (Negative)**  
+* **Title** | Login Failure with Incorrect Password  
+* **Steps** | 1. Navigate to the login page. 2. Enter a valid username. 3. Enter an incorrect password. 4. Click the "Login" button.  
+* **Expected Result** | Login fails, and an appropriate error message (e.g., "Incorrect username or password") is displayed.
+
+**3. Login Blocked for Locked Account (Edge)**  
+* **Title** | Login Blocked for Admin-Locked Account  
+* **Steps** | 1. Navigate to the login page. 2. Enter the username of an admin-locked account. 3. Enter the correct password. 4. Click the "Login" button.  
+* **Expected Result** | Login is blocked, and the specific message indicating the account is locked is displayed.
+
+**4. Case Sensitivity in Password (Edge)**  
+* **Title** | Password Case Sensitivity Validation  
+* **Steps** | 1. Navigate to the login page. 2. Enter a valid username. 3. Enter the correct password but with incorrect letter casing (e.g., "P@ssword" instead of "p@ssword"). 4. Click the "Login" button.  
+* **Expected Result** | Login fails, and the incorrect password error message is displayed.
+
+**5. Login Attempt with Blank Fields (Negative)**  
+* **Title** | Login Attempt with Empty Fields  
+* **Steps** | 1. Navigate to the login page. 2. Leave the username and password fields blank. 3. Click the "Login" button.  
+* **Expected Result** | Login is prevented, and validation errors are displayed for the missing fields.
