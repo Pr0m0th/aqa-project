@@ -1,0 +1,59 @@
+# This file defines a GitHub Actions "workflow" - an automated pipeline
+# that runs on GitHub's own servers, not your laptop.
+#
+# WHY THIS MATTERS FOR THE JOB:
+# The JD says "maintain test execution setup and monitor/report test results."
+# In a real company, tests don't get run manually by a person clicking a
+# button - they run automatically whenever code changes, and the team gets
+# a pass/fail signal immediately. This file sets that up.
+
+name: Run Automated Tests
+
+# WHEN this workflow runs: every time code is pushed to the main branch,
+# or when someone opens a pull request against main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    # GitHub spins up a brand new, clean virtual machine for this - proving
+    # your tests work in a fresh environment, not just "on my laptop."
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: pull your code onto this fresh machine
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      # Step 2: install Python on this fresh machine
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: install your project's dependencies (same as pip install -r requirements.txt)
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # Step 4: install the actual browser Playwright needs
+      - name: Install Playwright browsers
+        run: |
+          playwright install --with-deps chromium
+
+      # Step 5: run the actual test suite, generating an HTML report
+      - name: Run tests
+        run: |
+          pytest tests/ -v --html=report.html --self-contained-html
+
+      # Step 6: save the HTML report as a downloadable artifact, even if
+      # tests failed - so you can inspect WHY without re-running locally.
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: report.html
