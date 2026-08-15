@@ -1,0 +1,11 @@
+ERROR LOG:
+ERROR: Failed to build installable wheels for some pyproject.toml based projects
+  Building wheel for greenlet (pyproject.toml) ... error
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+Running on Python 3.14.6
+
+AI TRIAGE ANALYSIS:
+Category: Dependency/Version Issue
+Likely Root Cause: The test environment is running an experimental or unsupported Python version (3.14.6), for which pre-compiled wheels for the `greenlet` library do not exist, and compiling it from source is failing due to C-extension incompatibilities with this Python version.
+Suggested Next Step: Downgrade the Python runtime in the test environment/CI pipeline to a stable, supported version (such as Python 3.12 or 3.11) and rerun the setup.
+Confidence: High
